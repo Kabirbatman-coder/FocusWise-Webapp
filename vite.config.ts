@@ -4,7 +4,6 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Set base path for GitHub Pages deployment: https://kabirbatman-coder.github.io/FocusWise-Webapp/
-  // Vite will serve assets correctly under the repo subpath when built
-  base: '/FocusWise-Webapp/',
+  // Use root base on Vercel; use repo subpath for GitHub Pages
+  base: process.env.VERCEL ? '/' : '/FocusWise-Webapp/',
 })
