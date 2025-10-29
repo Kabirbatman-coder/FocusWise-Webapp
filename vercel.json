@@ -1,0 +1,9 @@
+{
+  "buildCommand": "cd focuswise-web && npm ci && npm run build",
+  "installCommand": "cd focuswise-web && npm ci",
+  "outputDirectory": "focuswise-web/dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

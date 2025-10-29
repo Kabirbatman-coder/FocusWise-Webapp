@@ -1,0 +1,25 @@
+# Root ignores
+node_modules/
+.DS_Store
+.env
+
+# App subfolder ignores
+focuswise-web/node_modules/
+focuswise-web/dist/
+focuswise-web/.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+
+# Coverage
+coverage/
+
+# Build outputs
+*.local
