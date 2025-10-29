@@ -132,7 +132,7 @@ const FocusGraph = () => {
                     
                     {/* Hover Tooltip */}
                     <motion.div
-                      className="absolute bg-black text-white pointer-events-none z-10"
+                      className="absolute bg-black text-white pointer-events-none z-10 group-hover:opacity-100"
                       style={{
                         top: '-28px',
                         left: '50%',
@@ -143,7 +143,6 @@ const FocusGraph = () => {
                         whiteSpace: 'nowrap',
                         opacity: 0
                       }}
-                      className="group-hover:opacity-100"
                       transition={{ duration: 0.2 }}
                     >
                       {data.energy}/10 Energy

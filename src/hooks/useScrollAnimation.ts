@@ -4,8 +4,7 @@ import { useInView } from 'framer-motion';
 
 export const useScrollAnimation = (threshold = 0.1, once = true) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { threshold, once });
-  
+  const isInView = useInView(ref, { amount: threshold, once });
   return { ref, isInView };
 };
 

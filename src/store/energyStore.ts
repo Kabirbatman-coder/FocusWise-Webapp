@@ -112,29 +112,21 @@ export const useEnergyStore = create<EnergyState>()(
     {
       name: 'focuswise-energy',
       partialize: (state) => ({
-        readings: state.readings,
+        readings: state.readings.map((reading: EnergyReading) => ({
+          ...reading,
+          timestamp: reading.timestamp instanceof Date ? reading.timestamp.toISOString() : reading.timestamp
+        })),
         calibrationDay: state.calibrationDay,
         isCalibrating: state.isCalibrating,
       }),
-      // Handle Date serialization/deserialization
-      serialize: (state) => {
-        return JSON.stringify({
-          ...state,
-          readings: state.readings.map(reading => ({
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          // Convert timestamp strings back to Date objects after rehydration
+          state.readings = state.readings.map((reading: EnergyReading) => ({
             ...reading,
-            timestamp: reading.timestamp instanceof Date ? reading.timestamp.toISOString() : reading.timestamp
-          }))
-        });
-      },
-      deserialize: (str) => {
-        const parsed = JSON.parse(str);
-        return {
-          ...parsed,
-          readings: parsed.readings?.map((reading: any) => ({
-            ...reading,
-            timestamp: new Date(reading.timestamp)
-          })) || []
-        };
+            timestamp: new Date(reading.timestamp as unknown as string)
+          }));
+        }
       }
     }
   )

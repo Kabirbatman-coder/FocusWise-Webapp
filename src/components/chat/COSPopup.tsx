@@ -4,15 +4,10 @@ import { motion } from 'framer-motion';
 import { 
   Send, 
   Calendar, 
-  Mail, 
-  Shield, 
-  Clock,
-  CheckCircle,
   Loader2,
   Brain,
   Zap,
-  Target,
-  TrendingUp
+  Target
 } from 'lucide-react';
 import { api } from '../../api/client';
 import { useEnergy } from '../../hooks/useEnergy';
@@ -21,27 +16,35 @@ interface COSPopupProps {
   onClose: () => void;
 }
 
-const COSPopup = ({ onClose }: COSPopupProps) => {
+type MessageType = 'assistant' | 'user';
+
+interface Message {
+  id: string;
+  type: MessageType;
+  content: string;
+  timestamp: Date;
+}
+
+const COSPopup = ({ onClose: _onClose }: COSPopupProps) => {
   const [message, setMessage] = useState('');
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      type: 'assistant' as const,
+      type: 'assistant',
       content: "Hi! I'm your personal Chief of Staff. I can analyze your energy patterns, schedule tasks optimally, and manage your entire productivity workflow. Try saying something like: 'I need to finish my investor pitch by tomorrow, schedule 3 hours of deep work'",
       timestamp: new Date(),
     }
   ]);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [isThinking, setIsThinking] = useState(false);
-  const { dailyEnergyData, peakEnergyTimes } = useEnergy();
+  const { peakEnergyTimes } = useEnergy();
 
   // Proactive suggestions
   useEffect(() => {
     const timer = setTimeout(() => {
       if (messages.length === 1) {
-        const proactiveMessage = {
+        const proactiveMessage: Message = {
           id: 'proactive-1',
-          type: 'assistant' as const,
+          type: 'assistant',
           content: `💡 I noticed your peak energy is at ${peakEnergyTimes[0]?.time}. Would you like me to schedule your most important tasks during this high-energy window?`,
           timestamp: new Date(),
         };
@@ -93,9 +96,9 @@ const COSPopup = ({ onClose }: COSPopupProps) => {
     if (!textToSend.trim()) return;
 
     // Add user message
-    const userMessage = {
+    const userMessage: Message = {
       id: Date.now().toString(),
-      type: 'user' as const,
+      type: 'user',
       content: textToSend,
       timestamp: new Date(),
     };
@@ -106,18 +109,15 @@ const COSPopup = ({ onClose }: COSPopupProps) => {
 
     // Show thinking process for complex requests
     if (textToSend.toLowerCase().includes('schedule') || textToSend.toLowerCase().includes('optimize')) {
-      setIsThinking(true);
-      
-      const thinkingMessage = {
+      const thinkingMessage: Message = {
         id: `thinking-${Date.now()}`,
-        type: 'assistant' as const,
+        type: 'assistant',
         content: "🧠 Analyzing your request...\n\n⚡ Checking your energy patterns...\n📅 Scanning your calendar for conflicts...\n🎯 Finding optimal time slots...",
         timestamp: new Date(),
       };
       
       setMessages(prev => [...prev, thinkingMessage]);
       await new Promise(resolve => setTimeout(resolve, 2000));
-      setIsThinking(false);
     }
 
     try {
@@ -244,18 +244,18 @@ Try asking me something like:
       // Simulate intelligent processing time
       await new Promise(resolve => setTimeout(resolve, delay));
 
-      const assistantMessage = {
+      const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        type: 'assistant' as const,
+        type: 'assistant',
         content: response,
         timestamp: new Date(),
       };
 
       setMessages(prev => [...prev, assistantMessage]);
-    } catch (error) {
-      const errorMessage = {
+    } catch (_error) {
+      const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        type: 'assistant' as const,
+        type: 'assistant',
         content: "I'm experiencing a temporary issue. As your Chief of Staff, I'm working to resolve this immediately. Please try again in a moment.",
         timestamp: new Date(),
       };

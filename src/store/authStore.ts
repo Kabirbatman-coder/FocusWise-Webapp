@@ -22,7 +22,7 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       isLoading: false,
 
-      login: async (email: string, password: string) => {
+      login: async (_email: string, _password: string) => {
         set({ isLoading: true });
         
         // Simulate API call
@@ -36,7 +36,7 @@ export const useAuthStore = create<AuthState>()(
         });
       },
 
-      signup: async (name: string, email: string, password: string) => {
+      signup: async (name: string, email: string, _password: string) => {
         set({ isLoading: true });
         
         // Simulate API call

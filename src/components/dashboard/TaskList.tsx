@@ -8,8 +8,7 @@ import {
   Calendar,
   Flame,
   Trophy,
-  Target,
-  Plus
+  Target
 } from 'lucide-react';
 
 const TaskList = () => {

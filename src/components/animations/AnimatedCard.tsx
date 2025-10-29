@@ -1,6 +1,6 @@
 // Animated Card Component with hover effects and tilt
-import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import { motion, type Variants } from 'framer-motion';
+import type { ReactNode } from 'react';
 
 interface AnimatedCardProps {
   children: ReactNode;
@@ -19,7 +19,7 @@ const AnimatedCard = ({
   hover = true,
   glitch = false 
 }: AnimatedCardProps) => {
-  const cardVariants = {
+  const cardVariants: Variants = {
     hidden: { 
       opacity: 0, 
       y: 20,
@@ -32,7 +32,7 @@ const AnimatedCard = ({
       transition: {
         duration: 0.5,
         delay,
-        ease: [0.25, 0.46, 0.45, 0.94]
+        ease: 'easeInOut'
       }
     }
   };
@@ -41,7 +41,7 @@ const AnimatedCard = ({
     y: -4,
     transition: {
       duration: 0.3,
-      ease: [0.25, 0.46, 0.45, 0.94]
+      ease: 'easeOut'
     }
   } : {};
 
@@ -50,7 +50,7 @@ const AnimatedCard = ({
     rotateY: 2,
     transition: {
       duration: 0.3,
-      ease: [0.25, 0.46, 0.45, 0.94]
+      ease: 'easeOut'
     }
   } : {};
 
@@ -70,10 +70,10 @@ const AnimatedCard = ({
       initial="hidden"
       animate="visible"
       whileHover={{
-        ...hoverVariants,
-        ...tiltVariants,
+        ...(hoverVariants as any),
+        ...(tiltVariants as any),
         boxShadow: hover ? "0 10px 30px -5px rgba(0, 0, 0, 0.15)" : undefined,
-        ...glitchVariants
+        ...(glitchVariants as any)
       }}
       whileTap={{ scale: 0.98 }}
       style={{ 

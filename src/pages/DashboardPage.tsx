@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { 
   Activity,
   Calendar,
-  CheckSquare,
   Clock,
   Zap,
   TrendingUp,
@@ -198,7 +197,7 @@ const DashboardPage = () => {
         {/* Insights */}
         <ScrollReveal direction="up" delay={0.2}>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
-            {insights.map((insight, index) => (
+            {insights.map((insight) => (
               <AnimatedCard
                 key={insight.id}
                 className="bg-white border border-gray-200 rounded-lg p-6 shadow-card hover:shadow-md transition-shadow cursor-pointer group"

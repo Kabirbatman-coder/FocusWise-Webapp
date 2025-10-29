@@ -1,6 +1,6 @@
 // Analytics Page - Productivity insights and metrics
 import { motion } from 'framer-motion';
-import { TrendingUp, Calendar, Clock, Zap } from 'lucide-react';
+import { TrendingUp, Zap } from 'lucide-react';
 import Header from '../components/shared/Header';
 import MetricsPanel from '../components/dashboard/MetricsPanel';
 import { useEnergy } from '../hooks/useEnergy';

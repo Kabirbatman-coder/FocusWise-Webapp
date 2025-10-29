@@ -1,6 +1,6 @@
 // Scroll-based reveal animations
 import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
 interface ScrollRevealProps {

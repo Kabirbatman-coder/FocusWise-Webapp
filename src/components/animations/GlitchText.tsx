@@ -1,5 +1,5 @@
 // Glitch text effect for AI elements
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
 interface GlitchTextProps {
@@ -12,7 +12,7 @@ interface GlitchTextProps {
 const GlitchText = ({ text, className = '', intensity = 'medium', trigger = false }: GlitchTextProps) => {
   const [isGlitching, setIsGlitching] = useState(false);
   
-  const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  // const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   
   const intensitySettings = {
     low: { duration: 0.1, iterations: 1, probability: 0.05 },
@@ -30,7 +30,7 @@ const GlitchText = ({ text, className = '', intensity = 'medium', trigger = fals
     }
   }, [trigger, settings]);
 
-  const glitchVariants = {
+  const glitchVariants: Variants = {
     normal: {
       x: 0,
       textShadow: "0 0 0 transparent",
@@ -52,7 +52,7 @@ const GlitchText = ({ text, className = '', intensity = 'medium', trigger = fals
       transition: {
         duration: settings.duration,
         repeat: settings.iterations - 1,
-        ease: "easeInOut"
+        ease: 'easeInOut'
       }
     }
   };

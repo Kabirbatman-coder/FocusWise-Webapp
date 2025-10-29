@@ -1,7 +1,7 @@
 // Proactive Assistant Component - Enhanced with advanced animations
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, MessageCircle, Calendar, Zap, Clock, ChevronRight, Sparkles } from 'lucide-react';
+import { X, MessageCircle, Calendar, Zap, ChevronRight, Sparkles } from 'lucide-react';
 import { useEnergy } from '../../hooks/useEnergy';
 import GlitchText from '../animations/GlitchText';
 import AnimatedCard from '../animations/AnimatedCard';

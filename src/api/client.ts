@@ -21,13 +21,13 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 export const api = {
   // Auth endpoints
   auth: {
-    login: async (email: string, password: string): Promise<User> => {
+    login: async (_email: string, _password: string): Promise<User> => {
       await delay(800);
       // Simulate login - any email/password works for demo
       return mockUser;
     },
 
-    signup: async (name: string, email: string, password: string): Promise<User> => {
+    signup: async (name: string, email: string, _password: string): Promise<User> => {
       await delay(1000);
       return {
         ...mockUser,
@@ -66,7 +66,7 @@ export const api = {
       return { ...existingTask, ...updates };
     },
 
-    delete: async (id: string): Promise<void> => {
+    delete: async (_id: string): Promise<void> => {
       await delay(200);
       // Simulate deletion
     },
@@ -148,7 +148,7 @@ export const api = {
       return { success: true, processed: mockEmails.length };
     },
 
-    markAsRead: async (id: string): Promise<void> => {
+    markAsRead: async (_id: string): Promise<void> => {
       await delay(100);
       // Simulate marking as read
     },
@@ -176,7 +176,7 @@ export const api = {
 
   // Chief of Staff (COS) simulation
   cos: {
-    scheduleTask: async (taskTitle: string, duration: number): Promise<{ success: boolean; scheduledTime: string }> => {
+    scheduleTask: async (_taskTitle: string, _duration: number): Promise<{ success: boolean; scheduledTime: string }> => {
       await delay(1500);
       const scheduledTime = new Date();
       scheduledTime.setHours(scheduledTime.getHours() + 1);
@@ -187,7 +187,7 @@ export const api = {
       };
     },
 
-    bookMeeting: async (title: string, duration: number, attendees: string[]): Promise<{ success: boolean; meetingId: string }> => {
+    bookMeeting: async (_title: string, _duration: number, _attendees: string[]): Promise<{ success: boolean; meetingId: string }> => {
       await delay(2000);
       return {
         success: true,
@@ -195,7 +195,7 @@ export const api = {
       };
     },
 
-    blockDistractions: async (duration: number): Promise<{ success: boolean; blocked: string[] }> => {
+    blockDistractions: async (_duration: number): Promise<{ success: boolean; blocked: string[] }> => {
       await delay(800);
       return {
         success: true,

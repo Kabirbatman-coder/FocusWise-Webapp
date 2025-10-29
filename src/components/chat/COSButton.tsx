@@ -1,7 +1,7 @@
 // Chief of Staff (COS) floating button - Enhanced with animations
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Brain } from 'lucide-react';
+import { X, Brain } from 'lucide-react';
 import COSPopup from './COSPopup';
 import { useEnergy } from '../../hooks/useEnergy';
 import GlitchText from '../animations/GlitchText';
