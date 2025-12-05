@@ -1,0 +1,16 @@
+.scroll-float {
+  overflow: hidden;
+  width: 100%;
+}
+
+.scroll-float-text {
+  display: inline-block;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+}

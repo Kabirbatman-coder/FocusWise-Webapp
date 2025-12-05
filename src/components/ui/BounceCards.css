@@ -1,0 +1,46 @@
+.bounceCardsContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
+
+.bounce-card {
+  position: absolute;
+  width: 280px;
+  height: 600px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.bounce-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .bounceCardsContainer {
+    min-height: 400px;
+  }
+  
+  .bounce-card {
+    width: 200px;
+    height: 430px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bounce-card {
+    width: 320px;
+    height: 680px;
+  }
+}

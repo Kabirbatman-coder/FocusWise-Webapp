@@ -1,0 +1,59 @@
+.magic-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.magic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(var(--glow-color, 0, 255, 209), calc(var(--glow-intensity, 0) * 0.3)) 0%,
+    rgba(var(--glow-color, 0, 255, 209), calc(var(--glow-intensity, 0) * 0.1)) 30%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--glow-intensity, 0);
+  transition: opacity 0.3s ease;
+}
+
+.magic-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--glow-color, 0, 255, 209), calc(var(--glow-intensity, 0) * 0.5)) 0%,
+    transparent 50%,
+    rgba(var(--glow-color, 0, 255, 209), calc(var(--glow-intensity, 0) * 0.3)) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--glow-intensity, 0);
+  transition: opacity 0.3s ease;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.particle-container {
+  position: relative;
+  overflow: hidden;
+}
+
